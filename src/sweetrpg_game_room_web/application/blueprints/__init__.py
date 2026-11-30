@@ -247,20 +247,20 @@ def main_page():
         try:
             library = client.get_library(user_id)
         except Exception:
-            current_app.logger.exception("Unable to load library for landing page (user %s)", user_id)
+            current_app.logger.exception("Unable to load library for landing page")
         try:
             wishlists = client.list_wishlists(user_id) or []
         except Exception:
-            current_app.logger.exception("Unable to load wishlists for landing page (user %s)", user_id)
+            current_app.logger.exception("Unable to load wishlists for landing page")
         try:
             tables = client.list_tables(user_id) or []
         except Exception:
-            current_app.logger.exception("Unable to load tables for landing page (user %s)", user_id)
+            current_app.logger.exception("Unable to load tables for landing page")
         loans_out = []
         try:
             loans_out = client.list_loans_lent(user_id) or []
         except Exception:
-            current_app.logger.exception("Unable to load loans for landing page (user %s)", user_id)
+            current_app.logger.exception("Unable to load loans for landing page")
 
         library_entries = (library or {}).get("entries") or []
 
