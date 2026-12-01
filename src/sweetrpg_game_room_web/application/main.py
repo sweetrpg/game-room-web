@@ -36,6 +36,7 @@ def create_app(app_name=constants.APPLICATION_NAME):
             "version": 1,
             "formatters": {
                 "default": {
+                    "()": "sweetrpg_game_room_web.application.log_format.RedactingFormatter",
                     "format": "[%(asctime)s] %(levelname)s %(module)s/%(funcName)s: %(message)s",
                 },
             },

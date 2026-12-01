@@ -44,7 +44,7 @@ def _render_wishlists_list(context: dict, user_id: str):
     try:
         wishlists = _client().list_wishlists(user_id) or []
     except Exception:
-        current_app.logger.exception("Unable to list wishlists for user %s!", user_id)
+        current_app.logger.exception("Unable to list wishlists!")
         flash(_("Unable to load these wishlists right now."), "error")
     context.update(
         {
@@ -78,7 +78,7 @@ def create_wishlist():
         wishlist = _client().create_wishlist(user_id, name, visibility)
         return local_redirect("web.wishlist.get_wishlist_page", wishlist_id=wishlist["id"])
     except Exception:
-        current_app.logger.exception("Unable to create wishlist %r for user %s!", name, user_id)
+        current_app.logger.exception("Unable to create wishlist %r!", name)
         flash(_("Unable to create that wishlist right now."), "error")
         return local_redirect("web.wishlist.new_wishlist_page")
 
@@ -102,7 +102,7 @@ def _render_wishlist(context: dict, owner_id: str, wishlist_id: str, conflict: d
     try:
         wishlist = _client().get_wishlist(owner_id, wishlist_id)
     except Exception:
-        current_app.logger.exception("Unable to fetch wishlist %s for user %s!", wishlist_id, owner_id)
+        current_app.logger.exception("Unable to fetch wishlist %s!", wishlist_id)
         flash(_("Unable to load this wishlist right now."), "error")
     context.update(
         {
@@ -125,7 +125,7 @@ def update_wishlist(wishlist_id: str):
             _client().delete_wishlist(user_id, wishlist_id)
             flash(_("Wishlist deleted."), "success")
         except Exception:
-            current_app.logger.exception("Unable to delete wishlist %s for user %s!", wishlist_id, user_id)
+            current_app.logger.exception("Unable to delete wishlist %s!", wishlist_id)
             flash(_("Unable to delete that wishlist right now."), "error")
         return local_redirect("web.wishlist.get_wishlists_page")
 
@@ -135,7 +135,7 @@ def update_wishlist(wishlist_id: str):
         flash(_("Wishlist visibility updated."), "success")
     except Exception:
         current_app.logger.exception(
-            "Unable to set visibility on wishlist %s for user %s!", wishlist_id, user_id
+            "Unable to set visibility on wishlist %s!", wishlist_id
         )
         flash(_("Unable to update this wishlist's visibility right now."), "error")
     return local_redirect("web.wishlist.get_wishlist_page", wishlist_id=wishlist_id)

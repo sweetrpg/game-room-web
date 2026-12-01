@@ -1,3 +1,18 @@
+## [0.19.2] - 2026-12-01
+
+### 🐛 Bug Fixes
+
+- *(ui)* Use shared trash icon and rich tooltips on delete buttons
+- Trim request details from log messages
+- *(deps)* Require sweetrpg-web-core 0.2.2
+
+### 📚 Documentation
+
+- Add the feature work checkpoint pointer
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Merge master into develop after v0.19.1
 ## [0.19.1] - 2026-11-23
 
 ### 🐛 Bug Fixes

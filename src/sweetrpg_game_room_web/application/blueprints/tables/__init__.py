@@ -40,7 +40,7 @@ def _render_tables_list(context: dict, user_id: str):
     try:
         tables = _client().list_tables(user_id) or []
     except Exception:
-        current_app.logger.exception("Unable to list tables for user %s!", user_id)
+        current_app.logger.exception("Unable to list tables!")
         flash(_("Unable to load these tables right now."), "error")
     context.update(
         {
@@ -74,7 +74,7 @@ def create_table():
         table = _client().create_table(user_id, name, visibility)
         return local_redirect("web.tables.get_table_page", id=table["id"])
     except Exception:
-        current_app.logger.exception("Unable to create table %r for user %s!", name, user_id)
+        current_app.logger.exception("Unable to create table %r!", name)
         flash(_("Unable to create that table right now."), "error")
         return local_redirect("web.tables.new_table_page")
 
@@ -98,7 +98,7 @@ def _render_table(context: dict, owner_id: str, id: str):
     try:
         table = _client().get_table(owner_id, id)
     except Exception:
-        current_app.logger.exception("Unable to fetch table %s for user %s!", id, owner_id)
+        current_app.logger.exception("Unable to fetch table %s!", id)
         flash(_("Unable to load that table right now."), "error")
     context.update(
         {
@@ -120,7 +120,7 @@ def update_table(id: str):
             _client().delete_table(user_id, id)
             flash(_("Table deleted."), "success")
         except Exception:
-            current_app.logger.exception("Unable to delete table %s for user %s!", id, user_id)
+            current_app.logger.exception("Unable to delete table %s!", id)
             flash(_("Unable to delete that table right now."), "error")
         return local_redirect("web.tables.get_tables_page")
 
@@ -142,7 +142,7 @@ def update_table(id: str):
         _client().update_table(user_id, id, name, visibility)
         flash(_("Table updated."), "success")
     except Exception:
-        current_app.logger.exception("Unable to update table %s for user %s!", id, user_id)
+        current_app.logger.exception("Unable to update table %s!", id)
         flash(_("Unable to update that table right now."), "error")
     return local_redirect("web.tables.get_table_page", id=id)
 
