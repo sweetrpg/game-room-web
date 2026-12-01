@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -1766,7 +1766,7 @@ requires-dist = [
     { name = "sweetrpg-admin-api-client", git = "https://github.com/sweetrpg/admin-api-client.py.git?rev=develop" },
     { name = "sweetrpg-client" },
     { name = "sweetrpg-game-room-objects" },
-    { name = "sweetrpg-web-core" },
+    { name = "sweetrpg-web-core", specifier = ">=0.2.2" },
     { name = "urllib3", specifier = "~=2.0" },
 ]
 
@@ -1804,14 +1804,14 @@ wheels = [
 
 [[package]]
 name = "sweetrpg-web-core"
-version = "0.2.0"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flask" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/5f/cf2ee06acae234939ee3d691ae2a0334c90330768dcae4031544610c04e6/sweetrpg_web_core-0.2.0.tar.gz", hash = "sha256:5113335945033e18a54e1d7dfcd6fc4bba63afb84bff0113361e7d6b89869357", size = 88867, upload-time = "2026-08-28T19:50:38.126Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8b/e6/15c6f8da8c0ad5a4215337b493c646840f22acf3fe9bd256737bc4fb96b6/sweetrpg_web_core-0.2.2.tar.gz", hash = "sha256:e2c0b5797105e729835b432813a9cbeceea0c28cd55c197b9a6cdc99b9c7a6c8", size = 71828, upload-time = "2026-12-01T17:54:21.34Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/a5/351a92c93e093752235c32a9d1cda9288094835c8b43e5b8adc62f3da7af/sweetrpg_web_core-0.2.0-py3-none-any.whl", hash = "sha256:8416b72c2477033a014b5fe19b4b387fa16f34b8db502a66176f7312f160297e", size = 8443, upload-time = "2026-08-28T19:50:36.618Z" },
+    { url = "https://files.pythonhosted.org/packages/65/13/5b3b3ef8304dd04270b9269421a54f74d23d29735995d7b726944280e364/sweetrpg_web_core-0.2.2-py3-none-any.whl", hash = "sha256:c0dc6d88dedcbe17d0573e5189fa7ff90df27d7f524968a88c62b1c1c8ce7f62", size = 6634, upload-time = "2026-12-01T17:54:20.042Z" },
 ]
 
 [[package]]
