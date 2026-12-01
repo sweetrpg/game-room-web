@@ -53,7 +53,7 @@ def _render_library(context: dict, user_id: str):
     try:
         library = _client().get_library(user_id)
     except Exception:
-        current_app.logger.exception("Unable to fetch library for user %s!", user_id)
+        current_app.logger.exception("Unable to fetch library!")
         flash(_("Unable to load this library right now."), "error")
     context.update(
         {
@@ -75,7 +75,7 @@ def preview_default_visibility():
         preview = _client().preview_library_default_visibility(user_id, visibility)
         return jsonify(preview)
     except Exception:
-        current_app.logger.exception("Unable to preview default visibility change for user %s!", user_id)
+        current_app.logger.exception("Unable to preview default visibility change!")
         return jsonify({"error": _("Unable to preview this change right now.")}), 502
 
 
@@ -90,7 +90,7 @@ def set_default_visibility():
         _client().set_library_default_visibility(user_id, visibility, overrides)
         flash(_("Library default visibility updated."), "success")
     except Exception:
-        current_app.logger.exception("Unable to set default visibility for user %s!", user_id)
+        current_app.logger.exception("Unable to set default visibility!")
         flash(_("Unable to update your library's default visibility right now."), "error")
     return local_redirect("web.library.get_library_page")
 
@@ -105,7 +105,7 @@ def set_entry_visibility(volume_id: str):
         _client().set_library_entry_visibility(user_id, volume_id, visibility)
     except Exception:
         current_app.logger.exception(
-            "Unable to set visibility override for volume %s (user %s)!", volume_id, user_id
+            "Unable to set visibility override for volume %s!", volume_id
         )
         flash(_("Unable to update that entry's visibility right now."), "error")
     return local_redirect("web.library.get_library_page")
@@ -128,7 +128,7 @@ def set_bulk_entry_visibility():
             _client().set_library_entry_visibility(user_id, volume_id, visibility)
         except Exception:
             current_app.logger.exception(
-                "Unable to set visibility override for volume %s (user %s)!", volume_id, user_id
+                "Unable to set visibility override for volume %s!", volume_id
             )
             failed.append(volume_id)
     if failed:
@@ -159,7 +159,7 @@ def add_entry():
     landing page's Library card in place, without a full page reload.
     """
     context = get_context()
-    current_app.logger.info("Adding volume to library", extra={"context": context})
+    current_app.logger.info("Adding volume to library")
 
     user_id = context["user"]["id"]
     payload = request.json or {}
@@ -180,7 +180,7 @@ def add_entry():
             }
         )
     except Exception:
-        current_app.logger.exception("Unable to add volume %s to library (user %s)!", volume_id, user_id)
+        current_app.logger.exception("Unable to add volume %s to library!", volume_id)
         return jsonify({"code": RESPONSE_502_UNABLE_TO_ADD_VOLUME, "error": _("Unable to add that volume right now.")}), 502
 
 
@@ -193,6 +193,6 @@ def remove_entry(volume_id: str):
         try:
             _client().remove_library_entry(user_id, volume_id)
         except Exception:
-            current_app.logger.exception("Unable to remove volume %s from library (user %s)!", volume_id, user_id)
+            current_app.logger.exception("Unable to remove volume %s from library!", volume_id)
             flash(_("Unable to remove that volume right now."), "error")
     return local_redirect("web.library.get_library_page")

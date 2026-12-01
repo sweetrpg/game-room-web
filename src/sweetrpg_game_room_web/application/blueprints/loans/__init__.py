@@ -37,12 +37,12 @@ def get_loans_page():
     try:
         loans_out = _client().list_loans_lent(user_id) or []
     except Exception:
-        current_app.logger.exception("Unable to list loaned-out volumes for user %s!", user_id)
+        current_app.logger.exception("Unable to list loaned-out volumes!")
         flash(_("Unable to load your loans right now."))
     try:
         loans_borrowed = _client().list_loans_borrowed(user_id) or []
     except Exception:
-        current_app.logger.exception("Unable to list borrowed volumes for user %s!", user_id)
+        current_app.logger.exception("Unable to list borrowed volumes!")
         flash(_("Unable to load your borrowed volumes right now."))
 
     context.update({"loans_out": loans_out, "loans_borrowed": loans_borrowed})
@@ -96,7 +96,7 @@ def create_loan():
         )
         flash(_("Loan recorded."))
     except Exception:
-        current_app.logger.exception("Unable to create loan for volume %s (user %s)!", volume_id, user_id)
+        current_app.logger.exception("Unable to create loan for volume %s!", volume_id)
         flash(_("Unable to record that loan right now."))
         return local_redirect("web.loans.new_loan_page")
     return local_redirect("web.loans.get_loans_page")
@@ -136,7 +136,7 @@ def create_bulk_loan():
                 user_id, volume_id, borrower_user_id=borrower_user_id or None, borrower_name=borrower_name or None
             )
         except Exception:
-            current_app.logger.exception("Unable to create loan for volume %s (user %s)!", volume_id, user_id)
+            current_app.logger.exception("Unable to create loan for volume %s!", volume_id)
             failed.append(volume_id)
     if failed:
         flash(_("Unable to lend some volumes right now."))
@@ -154,7 +154,7 @@ def return_loan(loan_id: str):
         _client().return_loan(user_id, loan_id)
         flash(_("Loan marked as returned."))
     except Exception:
-        current_app.logger.exception("Unable to mark loan %s returned (user %s)!", loan_id, user_id)
+        current_app.logger.exception("Unable to mark loan %s returned!", loan_id)
         flash(_("Unable to mark that loan as returned right now."))
     return local_redirect("web.loans.get_loans_page")
 
@@ -169,7 +169,7 @@ def delete_loan(loan_id: str):
             _client().delete_loan(user_id, loan_id)
             flash(_("Loan deleted."))
         except Exception:
-            current_app.logger.exception("Unable to delete loan %s (user %s)!", loan_id, user_id)
+            current_app.logger.exception("Unable to delete loan %s!", loan_id)
             flash(_("Unable to delete that loan right now."))
     return local_redirect("web.loans.get_loans_page")
 
