@@ -1,3 +1,17 @@
+## [0.19.3] - 2026-12-27
+
+### 🐛 Bug Fixes
+
+- *(ci)* Look up the lockfile update branch without a 404 body
+- *(a11y)* Give the avatar menu button an accessible name
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Merge master into develop after v0.19.2
+- Open lockfile updates as pull requests
+- Grant id-token to release and deploy workflow callers
+- Call the shared lockfile update workflow
+- Drop the pull_request trigger from tag-release
 ## [0.19.2] - 2026-12-01
 
 ### 🐛 Bug Fixes
