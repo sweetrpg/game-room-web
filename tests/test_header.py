@@ -57,6 +57,20 @@ def test_feedback_item_appears_once_regardless_of_admin_status(app):
     assert "Administration" in html
 
 
+@pytest.mark.parametrize(
+    "user",
+    [{"id": "u1", "name": "Alex", "avatar_initial": "A", "is_admin": False}, {}],
+    ids=["logged-in", "anonymous"],
+)
+def test_avatar_menu_trigger_has_accessible_name(app, user):
+    html = render_header(app, user=user)
+
+    assert (
+        '<button type="button" class="avatar-menu-trigger" aria-label="Account menu">'
+        in html
+    )
+
+
 def test_base_html_wires_feedback_widget_assets():
     with open(os.path.join(TEMPLATE_DIR, "base.html")) as f:
         base_html = f.read()

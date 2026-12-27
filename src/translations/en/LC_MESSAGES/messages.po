@@ -20,6 +20,9 @@ msgstr "A volume is required."
 msgid "A wishlist name is required."
 msgstr "A wishlist name is required."
 
+msgid "Account menu"
+msgstr "Account menu"
+
 msgid "Add"
 msgstr "Add"
 
